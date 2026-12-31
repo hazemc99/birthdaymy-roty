@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rawan ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#fff7f8;
+color:#800f2f;
+font-family:'Cairo',sans-serif;
+overflow-x:hidden;
+}
+
+#fireworks{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:5;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+position:relative;
+}
+
+.date{
+letter-spacing:5px;
+margin-bottom:20px;
+color:#9b4660;
+}
+
+h1{
+direction:ltr;
+font-family:'Playfair Display',serif;
+color:#800f2f;
+font-size:clamp(38px,8vw,76px);
+text-shadow:0 5px 25px #800f2f25;
+line-height:1.2;
+}
+
+h1 span{
+display:block;
+font-size:.65em;
+margin-top:15px;
+}
+
+.subtitle{
+font-size:19px;
+color:#8d5264;
+}
+
+.heart{
+font-size:40px;
+animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.2)}
+}
+
+section{
+padding:65px 18px;
+text-align:center;
+}
+
+.section-title{
+color:#800f2f;
+font-size:clamp(25px,5vw,34px);
+margin:0 0 10px;
+}
+
+.envelope{
+width:min(100%,440px);
+height:270px;
+margin:30px auto;
+position:relative;
+cursor:pointer;
+border:0;
+background:transparent;
+display:block;
+filter:drop-shadow(0 14px 20px #5b10252b);
+}
+
+.env-body{
+position:absolute;
+inset:35px 0 0;
+background:linear-gradient(145deg,#a41645,#6e0d2a);
+border-radius:12px;
+overflow:hidden;
+}
+
+.env-body:before,.env-body:after{
+content:"";
+position:absolute;
+bottom:0;
+width:0;
+height:0;
+border-style:solid;
+}
+
+.env-body:before{
+left:0;
+border-width:0 0 205px 220px;
+border-color:transparent transparent #8a1237 transparent;
+}
+
+.env-body:after{
+right:0;
+border-width:205px 0 0 220px;
+border-color:transparent transparent transparent #95133e;
+}
+
+.flap{
+position:absolute;
+top:35px;
+left:0;
+width:0;
+height:0;
+border-left:220px solid transparent;
+border-right:220px solid transparent;
+border-top:150px solid #c04469;
+transform-origin:top;
+transition:transform .8s;
+z-index:3;
+}
+
+.seal{
+position:absolute;
+z-index:4;
+top:126px;
+left:50%;
+transform:translateX(-50%);
+width:55px;
+height:55px;
+border-radius:50%;
+background:#f6d8df;
+color:#800f2f;
+display:grid;
+place-items:center;
+font-size:27px;
+}
+
+.env-label{
+position:absolute;
+z-index:4;
+bottom:28px;
+left:0;
+right:0;
+color:#fff5f7;
+font-size:18px;
+font-weight:700;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+z-index:1;
+}
+
+.envelope.open .seal{
+opacity:0;
+}
+
+.letter{
+display:none;
+text-align:right;
+background:#fff;
+border:1px solid #f0cbd6;
+border-radius:20px;
+padding:clamp(20px,5vw,35px);
+max-width:760px;
+margin:25px auto;
+box-shadow:0 14px 40px #76112b16;
+line-height:2.2;
+}
+
+.letter.show{
+display:block;
+}
+
+.sign{
+color:#800f2f;
+font-weight:800;
+font-size:clamp(21px,4vw,27px);
+text-align:center;
+margin-top:25px;
+}
+
+.songs{
+max-width:700px;
+margin:25px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:13px;
+}
+
+.song{
+border:1px solid #edc4d0;
+background:#fff;
+border-radius:16px;
+padding:14px;
+display:flex;
+align-items:center;
+gap:12px;
+text-align:right;
+color:#3c1020;
+font:600 14px 'Cairo',sans-serif;
+cursor:pointer;
+transition:.2s;
+}
+
+.song:hover,.song.active{
+border-color:#800f2f;
+background:#fff0f4;
+transform:translateY(-2px);
+}
+
+.play{
+width:40px;
+height:40px;
+flex:0 0 40px;
+border-radius:50%;
+background:#800f2f;
+color:#fff;
+display:grid;
+place-items:center;
+}
+
+.song small{
+display:block;
+color:#a06b7c;
+font-weight:400;
+margin-top:3px;
+}
+
+.player{
+max-width:700px;
+margin:22px auto 0;
+background:#fff;
+border:1px solid #edc4d0;
+border-radius:18px;
+padding:18px;
+box-shadow:0 8px 25px #6f173010;
+}
+
+.now-playing{
+font-weight:700;
+color:#800f2f;
+margin-bottom:12px;
+}
+
+audio{
+width:100%;
+accent-color:#800f2f;
+}
+
+.player-note{
+font-size:12px;
+color:#9b7180;
+line-height:1.8;
+margin-top:12px;
+}
+
+/* Photo Album */
+.album-section {
+text-align:center;
+margin:50px auto;
+padding:25px 15px;
+}
+
+.album-btn {
+background:linear-gradient(135deg,#800f2f,#b52b50);
+color:white;
+border:none;
+padding:16px 30px;
+border-radius:30px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 5px 20px #800f2f40;
+font-family:'Cairo',sans-serif;
+}
+
+.album-overlay {
+display:none;
+position:fixed;
+inset:0;
+background:#160008f5;
+z-index:9999;
+overflow-y:auto;
+padding:25px 15px;
+}
+
+.album-overlay.show {
+display:block;
+}
+
+.album-content {
+max-width:800px;
+margin:20px auto;
+text-align:center;
+}
+
+.album-grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.album-grid img {
+width:100%;
+height:190px;
+object-fit:cover;
+border-radius:15px;
+border:2px solid #800f2f;
+cursor:pointer;
+transition:.3s;
+}
+
+.album-grid img:hover {
+transform:scale(1.03);
+}
+
+.album-close {
+background:#800f2f;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-size:16px;
+margin-bottom:25px;
+cursor:pointer;
+font-family:'Cairo',sans-serif;
+}
+
+@media(max-width:480px) {
+.album-grid img {
+height:145px;
+}
+}
+
+.photo-view {
+display:none;
+position:fixed;
+inset:0;
+background:#000e;
+z-index:10000;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.photo-view.show {
+display:flex;
+}
+
+.photo-view img {
+max-width:95%;
+max-height:85vh;
+border-radius:15px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#a06b7c;
+font-size:13px;
+}
+
+@media(max-width:480px){
+.envelope{height:235px}
+.flap{
+border-left-width:50vw;
+border-right-width:50vw;
+border-top-width:130px;
+}
+.env-body:before{
+border-left-width:50vw;
+border-bottom-width:175px;
+}
+.env-body:after{
+border-top-width:175px;
+border-left-width:50vw;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<header class="hero">
+<div class="date">01 • 01 • يوم مميز</div>
+
+<h1>
+Happy Birthday
+<span>TO YOU RAWAN</span>
+</h1>
+
+<p class="subtitle">
+كل سنة وانتي أجمل حاجة في الدنيا ❤️
+</p>
+
+<div class="heart">♥</div>
+</header>
+
+<section>
+
+<h2 class="section-title">
+رسالة مخصوص ليكي يا روان 💌
+</h2>
+
+<p>في ظرف صغير جواه كلام كبير من قلبي...</p>
+
+<button class="envelope" id="envelope" aria-label="افتحي الظرف">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="seal">♥</div>
+<div class="env-label">رسالة إلى RAWAN</div>
+</button>
+
+<p id="hint">
+اضغطي على الظرف علشان تفتحي رسالتك ❤️
+</p>
+
+<article class="letter" id="letter">
+
+<p>
+كل سنه وانتي طيبه يا احسن واحن واجدع واطيب واجمل واروع حد عرفته ف حياتي لو قعدت اوصف فيكي من هنا لبكره مش كفايه
+</p>
+
+<p><strong>كلمتين من قلبي بجد</strong></p>
+
+<p>
+بجد يروان انا حبيتك حب معتقدش حد هيحب زيو مش هنسي ابدا اول يوم بدات اكلمك فيه مكنتش اعرف اني هحبك اوي كدا حياتي بقت عباره عنك مش بفكر ف اي حاجه غيرك عايزك تبقي متأكده ان قلبي اختارك من بين كل الناس وجودك في دنيتي فرق معايا بجد انتي فرحتي وانتي حته حلوه نزلت من السما وسكنت جوه روحي أكثر حاجه بحبها إني أكون معاكي انتي مالكه تفكيري ومفيش حد يجي مكانك ولا هحب بعدك انتي
+
+أماني الحلو اللي بقفل عليه بابي واهرب بيه من أي دوشه و
+
+ربنا يديمك في حياتي وميكتبش عليا بعدك ابدا يانور عيني ربنا يديمك لو جه يوم وزعلتك فا ده بيكون غصب عني مش بايدي عمري ما أحب أشوفك مضايقه ده أنا بدعي ربنا دايما تبقي مبسوطه والثانيه اللي بتعدي وإنتي بعيده عني بتحسسني إن اليوم ناقص حاجات كتير لما الدنيا يتضيق بيا مبعرفش افضفض غير معاكي يروح الروح
+
+وبحبك بقلب بابا وبموت فيكي انتي
+
+احساسك ببعدى حدود الكلام ومفيش حروف تكفي توصفه عشان اللي زيك ملهوش مثيل مهما حاولت أتكلم مهما قلت مش هوفيكي حقك يا أغلى ما ليا ربنا يحفظك ليا جمعتنا صدفه وبجد طلعت أحلى صدفه حصلتلي في
+
+عمري . عشان إنتي رزق حقيقي من ربنا أصلا كل يزد رزق المرار ثمرت اصلا كل حاجه فيكي بتجنن عيونك ضحكتك أسلوبك هزارك قلبك الأبيض وحنيتك من قلبي شكرا إنك دخلتي حياتي وقلبتيها للأحلى بجد صحيح مش بقالنا كتير عارفين بعض بس غلاوتك كبرت بسرعه رهيبه
+
+بجد بقيتي السبب الأول في إن وشي يضحك بلاقي نفسي ببتسم لوحدي أول ما أتكلم معاكي بجد إنتي نعمه تستاهل الحمد عليها وقت ما تحتاجيني هتلاقيتي واقف في ضهرك هفضل جنبك وأكون أمانك وسندك في أي وقت أيامي كلها بتبقى ليها طعم تاني وإنتي و موجوده فيها . اللي زيك مش بيتكرر وعمري ما هشوف في حلاوتك
+
+انا مش داخل حياتك اعيش معاكي كام يوم داخل حياتك اعيش معاكي العمر كله واكون سندك وضهرك بعد اهلك طبعا وامانك مهما طال الطريق بينا
+
+وبجد معايا واحده مش تملي العين بس ده العين والقلب والروح وتملي حياتي كلها وصدقيني هفضل احبك حتي لو مهما حصل عمري ما هتغير طول ما انتي معايا
+
+مكنتش سنة حلوه بس انتي كنتي احلي حاجه فيها
+
+اتمني حاجه بسيطه زي دي عجبتك وفرحتك
+</p>
+
+</article>
+</section>
+
+<section>
+
+<h2 class="section-title">أغاني اخترتهالك 🎶</h2>
+
+<p>اختاري أغنيتك واضغطي تشغيل ❤️</p>
+
+<div class="songs">
+
+<button class="song" data-src="audio/mahmoud_el_esseily.mp3" data-title="كل سنة – محمود العسيلي">
+<span class="play">▶</span>
+<span>كل سنة – محمود العسيلي<small>إعلان وادي دجلة</small></span>
+</button>
+
+<button class="song" data-src="audio/bahaa_sultan.mp3" data-title="أنا من غيرك – بهاء سلطان">
+<span class="play">▶</span>
+<span>أنا من غيرك – بهاء سلطان</span>
+</button>
+
+<button class="song" data-src="audio/tamer_ashour.mp3" data-title="مكاني الصح – تامر عاشور">
+<span class="play">▶</span>
+<span>مكاني الصح – تامر عاشور</span>
+</button>
+
+<button class="song" data-src="audio/ayed.mp3" data-title="أوعدك – عايض">
+<span class="play">▶</span>
+<span>أوعدك – عايض<small>من ألبوم ثمان آلام</small></span>
+</button>
+
+<button class="song" data-src="audio/Weyyyyaaah.mp3" data-title="Weyah">
+<span class="play">▶</span>
+<span>Weyah</span>
+</button>
+
+<button class="song" data-src="audio/ana 3omry.mp3" data-title="Ana 3omry">
+<span class="play">▶</span>
+<span>Ana 3omry</span>
+</button>
+
+</div>
+
+<div class="player">
+<div class="now-playing" id="nowPlaying">
+اختاري أغنية من القائمة ❤️
+</div>
+
+<audio id="audioPlayer" controls preload="none">
+متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<div class="player-note">
+الأغاني بتشتغل من داخل الموقع. عند اختيار أغنية جديدة، الأغنية الحالية هتقف تلقائيًا.
+</div>
+</div>
+
+</section>
+
+<!-- Photo Album -->
+<section class="album-section">
+<button class="album-btn" onclick="openAlbum()">
+CLICK HERE 📸
+</button>
+</section>
+
+<div class="album-overlay" id="album">
+<div class="album-content">
+<button class="album-close" onclick="closeAlbum()">✕ إغلاق</button>
+
+<div class="album-grid">
+<img src="images/1.jpg" onclick="viewPhoto(this.src)" alt="صورة 1">
+<img src="images/2.jpg" onclick="viewPhoto(this.src)" alt="صورة 2">
+<img src="images/3.jpg" onclick="viewPhoto(this.src)" alt="صورة 3">
+<img src="images/4.jpg" onclick="viewPhoto(this.src)" alt="صورة 4">
+<img src="images/5.jpg" onclick="viewPhoto(this.src)" alt="صورة 5">
+<img src="images/6.jpg" onclick="viewPhoto(this.src)" alt="صورة 6">
+<img src="images/7.jpg" onclick="viewPhoto(this.src)" alt="صورة 7">
+<img src="images/8.jpg" onclick="viewPhoto(this.src)" alt="صورة 8">
+<img src="images/9.jpg" onclick="viewPhoto(this.src)" alt="صورة 9">
+<img src="images/10.jpg" onclick="viewPhoto(this.src)" alt="صورة 10">
+<img src="images/11.jpg" onclick="viewPhoto(this.src)" alt="صورة 11">
+</div>
+</div>
+</div>
+
+<div class="photo-view" id="photoView" onclick="closePhoto()">
+<img id="bigPhoto" src="" alt="صورة مكبرة" onclick="event.stopPropagation()">
+</div>
+
+<footer>Made with love for Rawan ❤️</footer>
+
+<script>
+
+// ألعاب نارية
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+
+let w,h,particles=[];
+
+function resize(){
+w=canvas.width=innerWidth;
+h=canvas.height=innerHeight;
+}
+
+addEventListener('resize',resize);
+resize();
+
+function burst(x=Math.random()*w,y=Math.random()*h*.65){
+
+const colors=['#800f2f','#c02b5b','#f3b5c7','#d8a64e','#ffffff'];
+
+for(let i=0;i<75;i++){
+
+const a=Math.PI*2*i/75;
+const s=1.2+Math.random()*4.2;
+
+particles.push({
+x,y,
+vx:Math.cos(a)*s,
+vy:Math.sin(a)*s,
+life:55+Math.random()*35,
+color:colors[Math.floor(Math.random()*colors.length)],
+size:1+Math.random()*2
+});
+
+}
+}
+
+let tick=0;
+
+function animate(){
+
+ctx.clearRect(0,0,w,h);
+
+if(tick++%48===0)burst();
+
+particles=particles.filter(p=>p.life>0);
+
+for(const p of particles){
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=.035;
+p.vx*=.99;
+p.vy*=.99;
+p.life--;
+
+ctx.globalAlpha=Math.min(1,p.life/25);
+ctx.fillStyle=p.color;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fill();
+
+}
+
+ctx.globalAlpha=1;
+requestAnimationFrame(animate);
+}
+
+animate();
+
+// فتح الظرف
+const envelope=document.getElementById('envelope');
+const letter=document.getElementById('letter');
+
+envelope.addEventListener('click',()=>{
+
+const open=envelope.classList.toggle('open');
+
+if(open){
+
+burst(w/2,h*.45);
+setTimeout(()=>burst(w*.25,h*.5),180);
+setTimeout(()=>burst(w*.75,h*.5),360);
+
+letter.classList.add('show');
+
+document.getElementById('hint').textContent=
+'كل الكلام ده ليكي ومن قلبي ❤️';
+
+setTimeout(()=>{
+letter.scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
+},500);
+
+}else{
+
+letter.classList.remove('show');
+
+document.getElementById('hint').textContent=
+'اضغطي على الظرف علشان تفتحي رسالتك ❤️';
+
+}
+});
+
+// مشغل الأغاني
+const player=document.getElementById('audioPlayer');
+const nowPlaying=document.getElementById('nowPlaying');
+const songButtons=document.querySelectorAll('.song');
+
+songButtons.forEach(button=>{
+
+button.addEventListener('click',()=>{
+
+const wasSame=player.src &&
+player.src.endsWith(button.dataset.src);
+
+songButtons.forEach(b=>{
+b.classList.remove('active');
+b.querySelector('.play').textContent='▶';
+});
+
+if(wasSame && !player.paused){
+
+player.pause();
+button.querySelector('.play').textContent='▶';
+return;
+
+}
+
+button.classList.add('active');
+button.querySelector('.play').textContent='Ⅱ';
+
+nowPlaying.textContent=
+'🎵 شغالة دلوقتي: '+button.dataset.title;
+
+player.src=button.dataset.src;
+player.load();
+
+player.play().catch(()=>{
+nowPlaying.textContent=
+'اضغطي تشغيل من مشغل الصوت لبدء الأغنية: '+
+button.dataset.title;
+});
+
+});
+
+});
+
+player.addEventListener('play',()=>{
+
+const active=document.querySelector('.song.active');
+
+if(active)
+active.querySelector('.play').textContent='Ⅱ';
+
+});
+
+player.addEventListener('pause',()=>{
+
+const active=document.querySelector('.song.active');
+
+if(active)
+active.querySelector('.play').textContent='▶';
+
+});
+
+player.addEventListener('ended',()=>{
+
+const active=document.querySelector('.song.active');
+
+if(active){
+
+active.classList.remove('active');
+active.querySelector('.play').textContent='▶';
+
+}
+
+nowPlaying.textContent='اختاري أغنية تانية ❤️';
+
+});
+
+// Photo Album
+function openAlbum() {
+document.getElementById("album").classList.add("show");
+}
+
+function closeAlbum() {
+document.getElementById("album").classList.remove("show");
+closePhoto();
+}
+
+function viewPhoto(src) {
+document.getElementById("bigPhoto").src = src;
+document.getElementById("photoView").classList.add("show");
+}
+
+function closePhoto() {
+document.getElementById("photoView").classList.remove("show");
+}
+
+document.addEventListener("keydown", function(event) {
+if (event.key === "Escape") {
+closePhoto();
+closeAlbum();
+}
+});
+
+</script>
+
+</body>
+</html>
+ntById("album").classList.remove("show");
+    closePhoto();
+}
+
+function viewPhoto(src) {
+    document.getElementById("bigPhoto").src = src;
+    document.getElementById("photoView").classList.add("show");
+}
+
+function closePhoto() {
+    document.getElementById("photoView").classList.remove("show");
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closePhoto();
+        closeAlbum();
+    }
+});
+
+</script>
+
+</body>
+</html>
